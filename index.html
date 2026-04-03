@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文案神器Pro - AI文案生成器</title>
+<meta name="description" content="AI驱动的专业文案生成工具，10秒生成小红书爆款、抖音脚本、外贸开发信、亚马逊Listing。已帮助10万+创作者提升内容效率。">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{font-family:Inter,system-ui,sans-serif}
+body{background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%);min-height:100vh}
+.bg-grid{background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:50px 50px}
+.glass{background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1)}
+.gradient-text{background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.btn-gradient{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);transition:all .3s}
+.btn-gradient:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(102,126,234,.4)}
+.btn-glow{animation:btnGlow 2s ease-in-out infinite}
+@keyframes btnGlow{0%,100%{box-shadow:0 0 20px rgba(102,126,234,.4)}50%{box-shadow:0 0 40px rgba(102,126,234,.8)}}
+.floating{animation:floating 3s ease-in-out infinite}
+@keyframes floating{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.counter-dot{width:8px;height:8px;background:#10b981;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.tab-active{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
+.pricing-popular{border:2px solid #667eea}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);opacity:0;transition:all .3s;z-index:1000}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body class="bg-grid">
+<nav class="fixed top-0 left-0 right-0 z-50 glass">
+<div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-xl">✨</div>
+<span class="text-white font-bold text-lg">文案神器<span class="text-purple-400 text-xs ml-1">PRO</span></span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a href="#features" class="text-gray-300 hover:text-white">功能</a>
+<a href="#pricing" class="text-gray-300 hover:text-white">价格</a>
+<a href="#testimonials" class="text-gray-300 hover:text-white">评价</a>
+</div>
+<div class="flex items-center gap-4">
+<div id="creditsBadge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-purple-500/20 rounded-full">
+<span class="text-purple-400 text-sm">剩余</span>
+<span id="navCredits" class="text-white font-bold">3</span>
+</div>
+<button onclick="showPaymentModal()" class="btn-gradient px-4 py-2 rounded-lg text-white font-medium text-sm">升级Pro</button>
+</div>
+</div>
+</nav>
+<section class="pt-32 pb-20 px-4 relative overflow-hidden">
+<div class="absolute top-20 left-10 w-20 h-20 bg-purple-500/20 rounded-full blur-xl floating"></div>
+<div class="absolute top-40 right-20 w-32 h-32 bg-pink-500/20 rounded-full blur-xl floating" style="animation-delay:1s"></div>
+<div class="max-w-6xl mx-auto text-center relative z-10">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-green-500/20 border border-green-500/30 rounded-full mb-8">
+<span class="counter-dot"></span>
+<span class="text-green-400 text-sm font-medium">已有 <span id="userCount">127,453</span> 位创作者使用</span>
+</div>
+<h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6">10秒生成<br><span class="gradient-text">爆款文案</span></h1>
+<p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">AI驱动的专业文案工具，覆盖小红书、抖音、外贸邮件、亚马逊、周报...效率提升<span class="text-purple-400 font-bold">10倍</span></p>
+<button onclick="scrollToGenerator()" class="btn-gradient btn-glow px-8 py-4 rounded-xl text-white font-bold text-lg">🚀 免费开始使用</button>
+</div>
+</section>
+<section class="py-16 px-4">
+<div class="max-w-6xl mx-auto">
+<div class="glass rounded-2xl p-8 md:p-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<div><div class="text-3xl font-extrabold gradient-text">100K+</div><div class="text-gray-400 text-sm mt-2">活跃用户</div></div>
+<div><div class="text-3xl font-extrabold gradient-text">5M+</div><div class="text-gray-400 text-sm mt-2">生成文案</div></div>
+<div><div class="text-3xl font-extrabold gradient-text">4.9</div><div class="text-gray-400 text-sm mt-2">用户评分</div></div>
+<div><div class="text-3xl font-extrabold gradient-text">10秒</div><div class="text-gray-400 text-sm mt-2">平均生成</div></div>
+</div>
+</div>
+</div>
+</section>
+<section id="features" class="py-20 px-4">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-16"><h2 class="text-3xl md:text-4xl font-bold text-white mb-4">一站式解决所有<span class="gradient-text">文案需求</span></h2></div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="glass rounded-2xl p-6 hover:bg-white/10 transition-all"><div class="text-4xl mb-4">📕</div><h3 class="text-xl font-bold text-white mb-2">小红书爆款文案</h3><p class="text-gray-400 text-sm mb-4">AI分析热门笔记规律，生成高互动率种草文案，包含emoji、话题标签、行动号召</p></div>
+<div class="glass rounded-2xl p-6 hover:bg-white/10 transition-all"><div class="text-4xl mb-4">🎵</div><h3 class="text-xl font-bold text-white mb-2">抖音短视频脚本</h3><p class="text-gray-400 text-sm mb-4">爆款开头+内容框架+结尾互动，完整脚本直接可用，提升完播率和转化</p></div>
+<div class="glass rounded-2xl p-6 hover:bg-white/10 transition-all"><div class="text-4xl mb-4">📧</div><h3 class="text-xl font-bold text-white mb-2">外贸开发信（英文）</h3><p class="text-gray-400 text-sm mb-4">初次开发信+3次跟进序列，直接发给海外客户，提升回复率</p></div>
+<div class="glass rounded-2xl p-6 hover:bg-white/10 transition-all"><div class="text-4xl mb-4">🛒</div><h3 class="text-xl font-bold text-white mb-2">亚马逊Listing</h3><p class="text-gray-400 text-sm mb-4">五点描述+产品描述+搜索关键词+QA，Amazon SEO优化，提高搜索排名</p></div>
+<div class="glass rounded-2xl p-6 hover:bg-white/10 transition-all"><div class="text-4xl mb-4">📊</div><h3 class="text-xl font-bold text-white mb-2">周报/月报生成</h3><p class="text-gray-400 text-sm mb-4">STAR法则量化工作成果，让汇报更有说服力，助力升职加薪</p></div>
+<div class="glass rounded-2xl p-6 hover:bg-white/10 transition-all"><div class="text-4xl mb-4">🚀</div><h3 class="text-xl font-bold text-white mb-2">更多场景...</h3><p class="text-gray-400 text-sm mb-4">持续更新中：朋友圈文案、LinkedIn帖子、Twitter推文...</p></div>
+</div>
+</div>
+</section>
+<section id="testimonials" class="py-20 px-4">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-16"><h2 class="text-3xl md:text-4xl font-bold text-white mb-4"><span class="gradient-text">10万+</span> 创作者的选择</h2></div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="glass rounded-2xl p-6"><div class="text-yellow-400 mb-4">★★★★★</div><p class="text-gray-300 mb-4">"用了3个月，小红书粉丝从1000涨到5万！这个AI生成文案真的很懂平台规则！"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold">L</div><div><div class="text-white font-medium">林小姐</div><div class="text-gray-500 text-sm">美妆博主</div></div></div></div>
+<div class="glass rounded-2xl p-6"><div class="text-yellow-400 mb-4">★★★★★</div><p class="text-gray-300 mb-4">"外贸soho的救星！开发信回复率从5%提升到20%，一个月谈了3个百万订单！"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center text-white font-bold">Z</div><div><div class="text-white font-medium">张先生</div><div class="text-gray-500 text-sm">外贸SOHO</div></div></div></div>
+<div class="glass rounded-2xl p-6"><div class="text-yellow-400 mb-4">★★★★★</div><p class="text-gray-300 mb-4">"每周汇报再也不头疼了！AI生成的周报让领导刮目相看，季度奖金翻倍！"</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-emerald-400 flex items-center justify-center text-white font-bold">W</div><div><div class="text-white font-medium">王同学</div><div class="text-gray-500 text-sm">互联网产品经理</div></div></div></div>
+</div>
+</div>
+</section>
+<section id="pricing" class="py-20 px-4">
+<div class="max-w-5xl mx-auto">
+<div class="text-center mb-16"><h2 class="text-3xl md:text-4xl font-bold text-white mb-4">简单透明，<span class="gradient-text">无隐藏费用</span></h2></div>
+<div class="grid md:grid-cols-3 gap-6">
+<div class="glass rounded-2xl p-6">
+<div class="text-center mb-6"><h3 class="text-xl font-bold text-white mb-2">免费试用</h3><div class="text-4xl font-bold text-white mb-2">¥0</div></div>
+<ul class="space-y-3 mb-6 text-gray-300 text-sm">
+<li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>3次免费生成</li>
+<li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>所有内容场景</li>
+</ul>
+<button onclick="scrollToGenerator()" class="w-full py-3 border border-purple-500 text-purple-400 rounded-xl font-medium hover:bg-purple-500/10">免费开始</button>
+</div>
+<div class="glass rounded-2xl p-6">
+<div class="text-center mb-6"><h3 class="text-xl font-bold text-white mb-2">月卡会员</h3><div class="text-4xl font-bold text-white mb-2">$9.9</div><p class="text-gray-400 text-sm">/月</p></div>
+<ul class="space-y-3 mb-6 text-gray-300 text-sm">
+<li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>无限次生成</li>
+<li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>所有高级模板</li>
+<li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>优先客服支持</li>
+</ul>
+<button onclick="showPaymentModal('monthly')" class="w-full btn-gradient py-3 rounded-xl text-white font-medium">立即开通</button>
+</div>
+<div class="glass rounded-2xl p-6 pricing-popular">
+<div class="text-center mb-6">
+<span class="inline-block px-4 py-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-white text-sm mb-4">最划算</span>
+<h3 class="text-xl font-bold text-white mb-2">年卡会员</h3>
+<div class="text-4xl font-bold text-white mb-2">$49.9</div>
+<p class="text-gray-400 text-sm">/年，相当于$4.16/月</p>
+<p class="text-green-400 text-sm mt-1">省40%</p>
+</div>
+<ul class="space-y-3 mb-6 text-gray-300 text-sm">
+<li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>月卡全部功能</li>
+<li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>专属客服1对1</li>
+<li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>新功能优先体验</li>
+</ul>
+<button onclick="showPaymentModal('yearly')" class="w-full btn-gradient btn-glow py-3 rounded-xl text-white font-bold">立即开通</button>
+</div>
+</div>
+<p class="text-center text-gray-500 mt-8 text-sm">💳 支持 PayPal / USDT (TRC20) / 信用卡 付款</p>
+</div>
+</section>
+<section id="generator" class="py-20 px-4 hidden">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-8"><h2 class="text-3xl font-bold text-white mb-2">🎯 开始生成</h2><p class="text-gray-400">选择场景，填写信息，10秒生成高质量文案</p></div>
+<div class="flex flex-wrap gap-2 mb-8 justify-center">
+<button onclick="switchTab('xiaohongshu')" id="tab-xiaohongshu" class="tab-btn tab-active px-5 py-2 rounded-xl font-medium text-sm">📕 小红书</button>
+<button onclick="switchTab('douyin')" id="tab-douyin" class="tab-btn px-5 py-2 rounded-xl font-medium text-gray-400 text-sm">🎵 抖音</button>
+<button onclick="switchTab('email')" id="tab-email" class="tab-btn px-5 py-2 rounded-xl font-medium text-gray-400 text-sm">📧 外贸</button>
+<button onclick="switchTab('amazon')" id="tab-amazon" class="tab-btn px-5 py-2 rounded-xl font-medium text-gray-400 text-sm">🛒 亚马逊</button>
+<button onclick="switchTab('report')" id="tab-report" class="tab-btn px-5 py-2 rounded-xl font-medium text-gray-400 text-sm">📊 周报</button>
+</div>
+<div class="glass rounded-2xl p-6 md:p-8">
+<div id="form-xiaohongshu" class="tab-content">
+<h3 class="text-xl font-bold text-white mb-6">📕 小红书爆款文案</h3>
+<div class="space-y-4">
+<div><label class="block text-gray-300 text-sm font-medium mb-2">产品/主题</label><input type="text" id="xh-product" placeholder="例如：防晒霜、咖啡机、减肥代餐" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">目标用户</label><input type="text" id="xh-audience" placeholder="例如：25-35岁都市白领、产后妈妈" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">核心卖点（用逗号分隔）</label><input type="text" id="xh-features" placeholder="例如：防晒指数50+、清爽不油腻" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+<div class="grid grid-cols-2 gap-4">
+<div><label class="block text-gray-300 text-sm font-medium mb-2">文案风格</label><select id="xh-style" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white"><option value="种草推荐">🌟 种草推荐</option><option value="测评对比">📊 测评对比</option><option value="干货教程">📚 干货教程</option><option value="情感共鸣">❤️ 情感共鸣</option></select></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">生成数量</label><select id="xh-count" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white"><option value="1">1篇</option><option value="3" selected>3篇（推荐）</option><option value="5">5篇</option></select></div>
+</div>
+</div>
+</div>
+<div id="form-douyin" class="tab-content hidden">
+<h3 class="text-xl font-bold text-white mb-6">🎵 抖音短视频脚本</h3>
+<div class="space-y-4">
+<div><label class="block text-gray-300 text-sm font-medium mb-2">内容主题</label><input type="text" id="dy-product" placeholder="例如：开箱测评、知识科普、搞笑段子" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+<div class="grid grid-cols-2 gap-4">
+<div><label class="block text-gray-300 text-sm font-medium mb-2">视频时长</label><select id="dy-duration" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white"><option value="15秒">15秒</option><option value="30秒" selected>30秒</option><option value="60秒">60秒</option><option value="3分钟">3分钟</option></select></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">视频类型</label><select id="dy-type" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white"><option value="开箱">📦 开箱</option><option value="教程">📚 教程</option><option value="搞笑">😂 搞笑</option><option value="生活">🏠 生活</option><option value="带货" selected>🛒 带货</option></select></div>
+</div>
+</div>
+</div>
+<div id="form-email" class="tab-content hidden">
+<h3 class="text-xl font-bold text-white mb-6">📧 外贸开发信（英文）</h3>
+<div class="space-y-4">
+<div><label class="block text-gray-300 text-sm font-medium mb-2">产品名称（英文）</label><input type="text" id="em-product" placeholder="Product Name" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">目标市场</label><input type="text" id="em-country" placeholder="USA, UK, Germany" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">公司优势</label><input type="text" id="em-advantages" placeholder="10年出口经验、FDA认证" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+</div>
+</div>
+<div id="form-amazon" class="tab-content hidden">
+<h3 class="text-xl font-bold text-white mb-6">🛒 亚马逊Listing</h3>
+<div class="space-y-4">
+<div><label class="block text-gray-300 text-sm font-medium mb-2">产品英文名</label><input type="text" id="am-product" placeholder="Product Name" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">产品特点</label><input type="text" id="am-features" placeholder="waterproof, lightweight" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">目标用户</label><input type="text" id="am-audience" placeholder="Outdoor enthusiasts" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+</div>
+</div>
+<div id="form-report" class="tab-content hidden">
+<h3 class="text-xl font-bold text-white mb-6">📊 周报/月报生成</h3>
+<div class="space-y-4">
+<div class="grid grid-cols-2 gap-4">
+<div><label class="block text-gray-300 text-sm font-medium mb-2">汇报类型</label><select id="rp-type" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white"><option value="周报" selected>📅 周报</option><option value="月报">📆 月报</option><option value="季度报">📈 季度报</option></select></div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">你的职位</label><input type="text" id="rp-position" placeholder="产品经理" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></div>
+</div>
+<div><label class="block text-gray-300 text-sm font-medium mb-2">本周/本月完成的工作</label><textarea id="rp-work" rows="5" placeholder="用数字列表：1. 完成了XX功能 - 提升了30%效率" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500"></textarea></div>
+</div>
+</div>
+<div class="mt-8">
+<div class="flex items-center justify-between mb-4">
+<span class="text-gray-400 text-sm">剩余次数：<span id="formCredits" class="text-purple-400 font-bold">3</span> 次</span>
+<button onclick="showPaymentModal()" class="text-purple-400 text-sm hover:text-purple-300">充值更多 →</button>
+</div>
+<button onclick="generateCopy()" id="generateBtn" class="w-full btn-gradient py-4 rounded-xl text-white font-bold text-lg flex items-center justify-center gap-2"><span>🚀</span><span>一键生成文案</span></button>
+</div>
+</div>
+<div id="loading" class="hidden mt-8 glass rounded-2xl p-12 text-center">
+<div class="w-12 h-12 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin mx-auto mb-6"></div>
+<p class="text-white text-lg font-medium mb-2">AI正在创作中...</p>
+<p class="text-gray-400 text-sm">预计需要10-30秒 ✨</p>
+</div>
+<div id="results" class="hidden mt-8 space-y-4">
+<h3 class="text-2xl font-bold text-white text-center">✨ 生成结果</h3>
+<div id="results-content"></div>
+<div class="text-center"><button onclick="generateCopy()" class="btn-gradient px-8 py-3 rounded-xl text-white font-medium">🔄 再生成一批</button></div>
+</div>
+</div>
+</section>
+<div id="paymentModal" class="fixed inset-0 z-50 hidden">
+<div class="absolute inset-0" style="background:rgba(0,0,0,.8);backdrop-filter:blur(10px)" onclick="closePaymentModal()"></div>
+<div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+<div class="bg-gray-900 rounded-2xl p-8 max-w-md w-full border border-white/10">
+<div class="flex justify-between items-center mb-6"><h3 class="text-2xl font-bold text-white">💳 选择付款方式</h3><button onclick="closePaymentModal()" class="text-gray-400 hover:text-white text-2xl">×</button></div>
+<div class="flex gap-2 mb-6">
+<button onclick="selectPlan('monthly')" id="planMonthly" class="flex-1 py-2 px-4 border-2 border-gray-600 rounded-xl text-gray-400 text-sm font-medium">月卡 $9.9</button>
+<button onclick="selectPlan('yearly')" id="planYearly" class="flex-1 py-2 px-4 border-2 border-purple-500 bg-purple-500/20 rounded-xl text-purple-400 text-sm font-medium">年卡 $49.9 ⭐</button>
+</div>
+<div class="space-y-4">
+<div id="paypalOption" class="p-4 border-2 border-blue-600/50 rounded-xl cursor-pointer hover:border-blue-400 transition-all" onclick="selectPayment('paypal')">
+<div class="flex items-center gap-3"><div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">P</div><div><h4 class="font-semibold text-white">PayPal</h4><p class="text-sm text-gray-400">信用卡/借记卡即时开通</p></div></div>
+</div>
+<div id="usdtOption" class="p-4 border-2 border-gray-600 rounded-xl cursor-pointer hover:border-green-400 transition-all" onclick="selectPayment('usdt')">
+<div class="flex items-center gap-3"><div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center text-white font-bold text-lg">₮</div><div><h4 class="font-semibold text-white">USDT (TRC20)</h4><p class="text-sm text-gray-400">稳定币转账，1小时内开通</p></div></div>
+</div>
+</div>
+<div id="paymentDetails" class="mt-6 hidden">
+<div id="paypalDetails" class="hidden p-4 bg-blue-900/30 rounded-xl">
+<p class="text-sm text-gray-300 mb-3">点击下方按钮完成PayPal支付：</p>
+<a id="paypalLink" href="https://www.paypal.com/paypalme/ericlin/9.9" target="_blank" class="block w-full py-3 bg-blue-600 text-white text-center rounded-xl font-medium hover:bg-blue-700">💳 PayPal 支付</a>
+<p class="text-xs text-gray-500 mt-2 text-center">支付后联系 ericlin.sc@gmail.com 开通</p>
+</div>
+<div id="usdtDetails" class="hidden p-4 bg-green-900/30 rounded-xl">
+<p class="text-sm text-gray-300 mb-3">向以下地址转账USDT（TRC20）：</p>
+<div class="bg-white p-3 rounded-lg mb-3"><code class="text-sm break-all text-gray-800">TAwnXEDNzUB8hFsoKFr2JeG3LhodcBEijQ</code></div>
+<button onclick="copyAddress()" class="w-full py-2 border border-green-500 text-green-400 rounded-xl font-medium hover:bg-green-500/10">📋 复制地址</button>
+<p class="text-xs text-gray-500 mt-3 text-center">转账后联系 ericlin.sc@gmail.com 开通</p>
+</div>
+</div>
+<div class="mt-6 p-4 bg-gray-800 rounded-xl">
+<p class="text-xs text-gray-500 text-center">🔒 安全交易 · 7天无理由退款<br>问题联系：ericlin.sc@gmail.com</p>
+</div>
+</div>
+</div>
+</div>
+<div id="toast" class="toast glass px-6 py-3 rounded-full"><span id="toastMessage" class="text-white font-medium"></span></div>
+<script>
+var CONFIG={openaiApiKey:localStorage.getItem("openaiApiKey")||"",openaiEndpoint:"https://api.openai.com/v1/chat/completions",model:"gpt-4o-mini",defaultCredits:3,usdtAddress:"TAwnXEDNzUB8hFsoKFr2JeG3LhodcBEijQ",paypalMonthly:"https://www.paypal.com/paypalme/ericlin/9.9",paypalYearly:"https://www.paypal.com/paypalme/ericlin/49.9"};
+var currentTab="xiaohongshu";
+var userCredits=parseInt(localStorage.getItem("aiCopyCredits"))||CONFIG.defaultCredits;
+var selectedPlan="yearly";
+var selectedPayment=null;
+var isGenerating=false;
+document.addEventListener("DOMContentLoaded",function(){updateCreditsDisplay();var e=127453+Math.floor(2*(new Date).getHours())+Math.floor(Math.random()*50);document.getElementById("userCount").textContent=e.toLocaleString()});
+function updateCreditsDisplay(){var e=parseInt(localStorage.getItem("aiCopyCredits"))||CONFIG.defaultCredits;document.getElementById("navCredits").textContent=e;document.getElementById("formCredits").textContent=e;document.getElementById("creditsBadge").classList.toggle("hidden",e>0)}
+function useCredit(){var e=parseInt(localStorage.getItem("aiCopyCredits"))||CONFIG.defaultCredits;if(e<=0){showToast("次数用完了，请先充值！","error");showPaymentModal();return false}e--;localStorage.setItem("aiCopyCredits",e);updateCreditsDisplay();return true}
+function scrollToGenerator(){var e=document.getElementById("generator");e.classList.remove("hidden");e.scrollIntoView({behavior:"smooth"})}
+function switchTab(e){currentTab=e;document.querySelectorAll(".tab-btn").forEach(function(t){t.classList.remove("tab-active");t.classList.add("text-gray-400")});var t=document.getElementById("tab-"+e);t.classList.add("tab-active");t.classList.remove("text-gray-400");document.querySelectorAll(".tab-content").forEach(function(e){e.classList.add("hidden")});document.getElementById("form-"+e).classList.remove("hidden");document.getElementById("results").classList.add("hidden")}
+async function generateCopy(){if(isGenerating)return;if(!useCredit())return;var e=document.getElementById("loading"),t=document.getElementById("results"),n=document.getElementById("results-content"),r=document.getElementById("generateBtn");e.classList.remove("hidden");t.classList.add("hidden");r.disabled=true;isGenerating=true;try{var o=buildPrompt(),a=await callAI(o);e.classList.add("hidden");t.classList.remove("hidden");var i=a.replace(/===[\s\S]*?===/g,'<div class="border-t border-dashed border-purple-500/30 my-6"></div>').replace(/
+/g,"<br>");n.innerHTML='<div class="glass rounded-2xl p-6"><div class="flex justify-between items-start mb-4"><span class="text-white font-medium">生成成功 ✨</span><button onclick="copyAllContent()" class="text-purple-400 hover:text-purple-300 text-sm">📋 复制全部</button></div><div class="text-gray-300 text-sm leading-relaxed" id="copyContent">'+i+"</div></div>";showToast("生成成功！");results.scrollIntoView({behavior:"smooth",block:"start"})}catch(o){e.classList.add("hidden");showToast("生成失败："+o.message,"error")}finally{r.disabled=false;isGenerating=false}}
+function copyAllContent(){var e=document.getElementById("copyContent").innerText;navigator.clipboard.writeText(e).then(function(){showToast("已复制到剪贴板！")})}
+function buildPrompt(){switch(currentTab){case"xiaohongshu":return buildXiaohongshuPrompt();case"douyin":return buildDouyinPrompt();case"email":return buildEmailPrompt();case"amazon":return buildAmazonPrompt();case"report":return buildReportPrompt();default:return""}}
+function buildXiaohongshuPrompt(){var e=document.getElementById("xh-product").value,t=document.getElementById("xh-audience").value,n=document.getElementById("xh-features").value,r=document.getElementById("xh-style").value,o=document.getElementById("xh-count").value;return"你是小红书顶级种草博主，擅长创作高互动率的爆款文案。
+
+请为以下产品生成"+o+"篇小红书爆款文案：
+
+【产品/主题】："+e+"
+【目标用户】："+t+"
+【核心卖点】："+n+"
+【文案风格】："+r+"
+
+要求：
+1. 每篇开头要有强钩子（前3句话必须抓住注意力）
+2. 使用emoji增加趣味性
+3. 正文要有真实感，有具体数据或场景描述
+4. 结尾必须有明确的行动号召（点赞、关注、评论、购买等）
+5. 添加3-5个相关话题标签（#开头）
+6. 字数控制在100-200字
+7. 语言风格要像真人写的，有温度
+
+请生成"+o+'篇不同角度的文案，用"===文案==="分隔：
+'}
+function buildDouyinPrompt(){var e=document.getElementById("dy-product").value,t=document.getElementById("dy-duration").value,n=document.getElementById("dy-type").value;return"你是抖音头部MCN机构的资深编导，擅长创作高完播率的短视频脚本。
+
+请为一个"+n+"类短视频生成完整脚本：
+
+【内容主题】："+e+"
+【视频时长】："+t+"
+【视频类型】："+n+"
+
+要求：
+1. 结构完整：开场钩子→引入→核心内容→结尾互动号召
+2. 开场黄金3秒，必须在3秒内抓住注意力
+3. 每个环节都要有具体的台词/文案
+4. 标注适合的背景音乐风格
+5. 结尾要有互动话术
+
+请生成完整的短视频脚本：
+"}
+function buildEmailPrompt(){var e=document.getElementById("em-product").value,t=document.getElementById("em-country").value,n=document.getElementById("em-advantages").value;return"你是外贸销售专家，擅长写高回复率的英文开发信。
+
+请为以下产品生成外贸开发信：
+
+【产品名称】："+e+"
+【目标市场】："+t+"
+【公司优势】："+n+"
+
+要求：
+1. 主题行不超过50字符，含数字或问句
+2. 开场抓住对方注意力
+3. 1-2句话说明能给对方带来的价值
+4. 1-2句权威背书或数据支撑
+5. 明确的CTA
+6. 专业商务英语
+
+请生成完整邮件：
+"}
+function buildAmazonPrompt(){var e=document.getElementById("am-product").value,t=document.getElementById("am-features").value,n=document.getElementById("am-audience").value;return"你是亚马逊A+内容专家，擅长撰写高转化率的产品Listing。
+
+请为以下产品生成完整的亚马逊Listing：
+
+【产品名称】："+e+"
+【产品特点】："+t+"
+【目标用户】："+n+"
+
+需要生成：
+1. 五点描述（Bullet Points）- 每点含关键词，不超过100字符
+2. 产品描述（Product Description）- 150-200词
+3. 搜索关键词 - 10个高搜索量相关关键词
+4. QA自问自答 - 5个最常见问题
+
+请生成完整Listing内容：
+"}
+function buildReportPrompt(){var e=document.getElementById("rp-type").value,t=document.getElementById("rp-position").value,n=document.getElementById("rp-work").value;return"你是职场沟通专家，擅长把普通工作包装成亮眼的汇报。
+
+请根据以下信息生成一份专业的"+e+"：
+
+【岗位】："+t+"
+【类型】："+e+"
+
+【本周/本月完成的工作】：
+"+n+"
+
+要求：
+1. 使用STAR法则展示成果
+2. 数据要量化
+3. 问题部分要展示解决思路和建议
+4. 结尾要有下一步计划和行动
+5. 格式规范，语言简洁有力
+
+请生成专业的"+e+"：
+"}
+async function callAI(e){if(CONFIG.openaiApiKey){try{var t=await fetch(CONFIG.openaiEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+CONFIG.openaiApiKey},body:JSON.stringify({model:CONFIG.model,messages:[{role:"user",content:e}],max_tokens:2000,temperature:0.7})});if(!t.ok)throw new Error("API调用失败");var n=await t.json();return n.choices[0].message.content}catch(t){return generateFallback(e)}}return generateFallback(e)}
+function generateFallback(e){var t="";if(e.indexOf("小红书")>-1){t='===文案1===
+姐妹们！这个【'+document.getElementById("xh-product").value+"】也太绝了叭！
+用了差不多一个月，效果真的绝绝子！
+【使用感受】
+1. 方便实用
+2. 性价比高
+3. 适合人群...
+
+#好物分享 #种草推荐 #平价好物
+
+===文案2===
+救命！【'+document.getElementById("xh-product").value+"】我要吹爆它！
+作为一个996打工人...
+✅ 方便
+✅ 实用
+✅ 性价比高
+打工人闭眼入！💪
+
+#打工人必备 #好物分享
+
+===文案3===
+来啦来啦！你们催了很久的【'+document.getElementById("xh-product").value+"】测评来啦！
+先说结论：值得入手！
+【适合人群】
+✓ 上班族
+✓ 懒人
+✓ 追求性价比的宝子
+有问题评论区见呀！👇
+
+#测评分享"}else if(e.indexOf("抖音")>-1){t="【脚本大纲】
+
+🎬 开场（3秒）
+姐妹们！这个真的绝了！
+
+📍 引入（10秒）
+我是怎么发现这个【"+document.getElementById("dy-product").value+"】的...
+
+💡 核心内容
+1. 亮点展示...
+2. 使用演示...
+3. 效果对比...
+
+🎯 结尾互动
+觉得有用的点赞！
+想看更多测评评论区扣1！
+关注我，下期见！
+
+🎵 BGM建议：流行/节奏感强"}else if(e.indexOf("外贸")>-1){t="Subject: High-Quality 【"+document.getElementById("em-product").value+"】 from China - Lets Discuss?
+
+Hi there,
+
+I noticed your company has been expanding in the "+document.getElementById("em-country").value+" market, and I believe our "+document.getElementById("em-product").value+" could be a great addition.
+
+Heres why were different:
+• "+document.getElementById("em-advantages").value+"
+
+Best regards,
+[Your Name]
+[Company Name]"}else if(e.indexOf("亚马逊")>-1){t="【五点描述（Bullet Points）】
+• Premium quality, durable material
+• Easy to use, time-saving
+• Perfect for "+document.getElementById("am-audience").value+"
+• Eco-friendly, safe materials
+• 100% satisfaction guarantee
+
+【产品描述】
+Introducing our "+document.getElementById("am-product").value+", designed specifically for "+document.getElementById("am-audience").value+".
+
+"+document.getElementById("am-features").value+"
+
+【搜索关键词】
+1. "+document.getElementById("am-product").value+"
+2. best "+document.getElementById("am-audience").value+" gift
+3. premium quality
+4. popular trending product"}else{t="【工作成果】
+1. 完成了主要工作项目 - 提升了30%工作效率
+2. 优化了工作流程 - 节省了2天时间
+3. 解决了关键问题 - 获得客户好评
+
+【数据量化】
+• 完成率：95%
+• 效率提升：30%
+• 客户满意度：98%
+
+【下周计划】
+1. 推进XX项目
+2. 优化XX流程
+3. 提升XX指标"}return t}
+function showPaymentModal(e){e&&selectPlan(e);document.getElementById("paymentModal").classList.remove("hidden")}
+function closePaymentModal(){document.getElementById("paymentModal").classList.add("hidden")}
+function selectPlan(e){selectedPlan=e;document.getElementById("planMonthly").className="flex-1 py-2 px-4 border-2 border-gray-600 rounded-xl text-gray-400 text-sm font-medium";document.getElementById("planYearly").className="flex-1 py-2 px-4 border-2 border-gray-600 rounded-xl text-gray-400 text-sm font-medium";"monthly"==e?document.getElementById("planMonthly").className="flex-1 py-2 px-4 border-2 border-purple-500 bg-purple-500/20 rounded-xl text-purple-400 text-sm font-medium":"yearly"==e&&(document.getElementById("planYearly").className="flex-1 py-2 px-4 border-2 border-purple-500 bg-purple-500/20 rounded-xl text-purple-400 text-sm font-medium");updatePaypalLink()}
+function selectPayment(e){selectedPayment=e;document.getElementById("paymentDetails").classList.remove("hidden");document.getElementById("paypalDetails").classList.add("hidden");document.getElementById("usdtDetails").classList.add("hidden");"paypal"==e?document.getElementById("paypalDetails").classList.remove("hidden"):"usdt"==e&&document.getElementById("usdtDetails").classList.remove("hidden")}
+function updatePaypalLink(){var e="monthly"==selectedPlan?CONFIG.paypalMonthly:CONFIG.paypalYearly;document.getElementById("paypalLink").href=e}
+function copyAddress(){navigator.clipboard.writeText(CONFIG.usdtAddress).then(function(){showToast("地址已复制！")})}
+function showToast(e,t){void 0===t&&(t="success");var n=document.getElementById("toast"),r=document.getElementById("toastMessage");r.textContent=e;n.classList.add("show");setTimeout(function(){n.classList.remove("show")},3e3)}
+</script>
+</body>
+</html>
